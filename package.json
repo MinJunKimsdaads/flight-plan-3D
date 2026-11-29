@@ -6,8 +6,11 @@
   "description": "FlightPlan 3D viewer (Cesium)",
   "author": "KMJ",
   "scripts": {
+    "cesium:copy": "node scripts/copy-cesium.mjs",
+    "predev": "npm run cesium:copy",
     "dev": "vite",
     "type-check": "tsc -b",
+    "prebuild": "npm run cesium:copy",
     "build": "tsc -b && vite build --mode production",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -26,7 +29,6 @@
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "sass": "^1.88.0",
-    "vite-plugin-cesium": "^1.2.23",
     "zustand": "^5.0.14"
   },
   "devDependencies": {

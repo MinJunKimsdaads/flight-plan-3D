@@ -13,7 +13,8 @@ export default defineConfig(({ mode }) => {
       alias: { '@': '/src' },
     },
     define: {
-      // Cesium 정적 자산은 public/cesium 에서 제공 → base 기준 경로
+      // Cesium 런타임 자산은 public/cesium 에서 제공 → base 기준 경로
+      // (scripts/copy-cesium.mjs 가 dev·build 직전에 node_modules 에서 만든다. 커밋하지 않음)
       CESIUM_BASE_URL: JSON.stringify(`${base}cesium/`),
     },
   };
